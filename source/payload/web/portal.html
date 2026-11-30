@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS5 连发设置 · v{{TURBO_VERSION}}</title>
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+<style>
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, "Microsoft YaHei", sans-serif;
+  background: #040c19;
+  color: #f0f6ff;
+  --text-muted: #b2c7e2;
+  --line: #29496e;
+  --blue: #2ac6ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(12px, 3.5vw, 32px) 12px 18px; }
+main { max-width: 660px; margin: 0 auto; }
+.page-head {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(136px, 26vw, 202px);
+  margin: 0 0 12px;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid #234c7c;
+  border-radius: 18px;
+  background: #061332;
+}
+.hero-image {
+  z-index: -2;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 87%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+.page-head::before {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #041027 5%, #041027e6 20%, #04102712 72%),
+              linear-gradient(0deg, #040c19a8, transparent 46%);
+}
+.signature {
+  display: block;
+  margin-bottom: 4px;
+  color: #8398b4;
+  font-size: 11px;
+  line-height: 1.2;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(26px, 7vw, 52px);
+  font-weight: 850;
+  font-style: italic;
+  letter-spacing: -.04em;
+  line-height: 1.02;
+  text-shadow: 0 0 20px #458fff8c;
+}
+.subtitle { display: block; margin-top: 6px; color: #c4d7f4; font-size: clamp(11px, 3vw, 15px); }
+.version { margin-left: 6px; white-space: nowrap; }
+.language {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  min-height: 34px;
+  padding: 3px 6px;
+  border: 1px solid #386382;
+  border-radius: 8px;
+  background: #061a30eb;
+  color: #f0f6ff;
+  font: 600 12px system-ui, sans-serif;
+}
+h2 { margin: 0; font-size: 16px; line-height: 1.4; }
+.status {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 9px;
+  border: 1px solid #386382;
+  border-radius: 50px;
+  background: #061a30eb;
+  font-size: 11px;
+  font-weight: 650;
+}
+.status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a5b6cd;
+}
+.status.online { border-color: #227c78; }
+.status.online::before { background: #50ef9f; box-shadow: 0 0 8px #50ef9f9c; }
+.status.offline::before { background: #ffad98; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+fieldset:disabled { opacity: .6; }
+.panel {
+  margin-bottom: 10px;
+  padding: 12px clamp(12px, 3vw, 18px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(120deg, #102641, #09182d 65%);
+}
+.primary-panel {
+  border-color: #2a67ad;
+  background: linear-gradient(113deg, #102d53, #0a1b35 70%);
+}
+.row, .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.section-head { margin: -5px 0 6px; }
+.section-head h2 { flex: 1; }
+.primary-control { min-height: 38px; }
+.title-group { display: flex; align-items: center; gap: 10px; }
+.bolt {
+  width: 19px;
+  height: 25px;
+  background: linear-gradient(150deg, #b7f8ff, #17bbff 57%, #2878ff);
+  clip-path: polygon(57% 0, 4% 59%, 41% 59%, 29% 100%, 97% 38%, 59% 38%, 69% 0);
+}
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.key, .toggle { position: relative; }
+.key { display: block; min-width: 0; }
+.key input, .toggle input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.key-face {
+  display: grid;
+  place-items: center;
+  min-height: clamp(50px, 12.5vw, 72px);
+  padding-top: 4px;
+  border: 1px solid #355678;
+  border-radius: 10px;
+  background: linear-gradient(142deg, #1b3859, #10213a 72%);
+  color: #f0f6ff;
+  font-size: clamp(16px, 4vw, 23px);
+  font-weight: 750;
+}
+.key-face::after {
+  content: "";
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #7996b8;
+  border-radius: 3px;
+  background: #091d334d;
+}
+.symbol { font-size: clamp(23px, 6vw, 32px); font-weight: 650; }
+.key input:checked + .key-face {
+  border-color: #7ae1ff;
+  background: linear-gradient(135deg, #066be1, #073780 70%);
+  box-shadow: inset 0 0 12px #20bbff7a, 0 0 11px #0aa9ff50;
+}
+.key input:checked + .key-face::after {
+  content: "✓";
+  border-color: #55d2ff;
+  background: #0079d6;
+  color: #fff;
+  font-size: 10px;
+  line-height: 1;
+}
+.toggle { cursor: pointer; }
+.switch {
+  display: inline-flex;
+  flex: 0 0 42px;
+  align-items: center;
+  height: 24px;
+  padding: 3px;
+  border: 1px solid #476282;
+  border-radius: 99px;
+  background: #1b2c45;
+}
+.switch::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #eff7ff;
+  transition: transform .15s ease;
+}
+.toggle input:checked + .switch {
+  border-color: #35b3ff;
+  background: linear-gradient(155deg, #0d9bff, #0055d6);
+}
+.toggle input:checked + .switch::before { transform: translateX(17px); }
+.speed { display: flex; align-items: baseline; gap: 6px; color: #d2e4fc; font-size: 13px; white-space: nowrap; }
+.speed strong { color: #99d6ff; font-size: clamp(25px, 6vw, 33px); line-height: 1; font-variant-numeric: tabular-nums; }
+.fixed {
+  align-self: center;
+  margin-right: 2px;
+  padding: 2px 6px;
+  border: 1px solid #355578;
+  border-radius: 5px;
+  color: #b7ceed;
+  font-size: 11px;
+}
+.shortcuts h2 { margin-bottom: 8px; }
+.shortcut {
+  min-height: 44px;
+  padding: 5px 8px;
+  border: 1px solid #28466a;
+  border-radius: 9px;
+  background: #122842b8;
+  color: #dfeeff;
+  font-size: clamp(12px, 3.25vw, 15px);
+}
+.shortcut + .shortcut { margin-top: 6px; }
+kbd {
+  display: inline-block;
+  padding: 0 4px;
+  border: 1px solid #6586aa;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+}
+button { font: inherit; cursor: pointer; }
+button:disabled, input:disabled { cursor: default; }
+.clear {
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.save {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px;
+  border: 1px solid var(--blue);
+  border-radius: 12px;
+  background: linear-gradient(175deg, #0e8df0, #0055d1 52%, #0646b7);
+  box-shadow: inset 0 1px 6px #6eeaff85, 0 3px 16px #0577ff33;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 750;
+}
+.save > [aria-hidden] { margin-right: 6px; }
+.save:disabled { opacity: .6; }
+button:focus-visible, select:focus-visible, input:focus-visible + .key-face, input:focus-visible + .switch {
+  outline: 2px solid #dff5ff;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .clear:hover { color: #e5f5ff; }
+  .key input:not(:checked):hover + .key-face { border-color: #8ab9ef; }
+  .save:not(:disabled):hover { filter: brightness(1.12); }
+}
+#msg { margin: 10px 0 0; text-align: center; color: #a9dcff; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+#msg:empty { display: none; }
+#msg.error { color: #ffad98; }
+@media (prefers-reduced-motion: reduce) { .switch::before { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="page-head">
+    <img class="hero-image" src="hero.webp" alt="">
+    <div>
+      <small class="signature">snkwz</small>
+      <h1>PS5 TURBO</h1>
+      <span class="subtitle"><span data-text="subtitle">手柄连发工具</span> <span class="version">v{{TURBO_VERSION}}</span></span>
+    </div>
+    <select class="language" id="language" data-label="language" aria-label="页面语言">
+      <option value="zh-CN" lang="zh-CN">简体中文</option>
+      <option value="en" lang="en">English</option>
+      <option value="ja" lang="ja">日本語</option>
+    </select>
+    <div id="status" class="status" role="status">正在连接…</div>
+  </header>
+  <form id="form">
+    <fieldset id="controls" disabled>
+      <section class="panel primary-panel">
+        <label class="row toggle primary-control">
+          <span class="title-group"><span class="bolt" aria-hidden="true"></span><strong id="enabled-label" data-text="enable">允许连发</strong></span>
+          <input id="enabled" type="checkbox" role="switch" aria-labelledby="enabled-label" aria-describedby="fixed-speed">
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </section>
+      <section class="panel" aria-labelledby="keys-label">
+        <div class="section-head">
+          <h2 id="keys-label" data-text="buttons">连发按键选择</h2>
+          <button class="clear" id="clear" type="button" data-text="clear">全部取消</button>
+        </div>
+        <div class="grid">
+          <label class="key"><input type="checkbox" value="16384" data-label="cross" aria-label="叉键连发"><span class="key-face symbol" aria-hidden="true">×</span></label>
+          <label class="key"><input type="checkbox" value="8192" data-label="circle" aria-label="圆圈键连发"><span class="key-face symbol" aria-hidden="true">○</span></label>
+          <label class="key"><input type="checkbox" value="32768" data-label="square" aria-label="方块键连发"><span class="key-face symbol" aria-hidden="true">□</span></label>
+          <label class="key"><input type="checkbox" value="4096" data-label="triangle" aria-label="三角键连发"><span class="key-face symbol" aria-hidden="true">△</span></label>
+          <label class="key"><input type="checkbox" value="1024" data-label="l1" aria-label="L1 连发"><span class="key-face" aria-hidden="true">L1</span></label>
+          <label class="key"><input type="checkbox" value="2048" data-label="r1" aria-label="R1 连发"><span class="key-face" aria-hidden="true">R1</span></label>
+          <label class="key"><input type="checkbox" value="256" data-label="l2" aria-label="L2 连发"><span class="key-face" aria-hidden="true">L2</span></label>
+          <label class="key"><input type="checkbox" value="512" data-label="r2" aria-label="R2 连发"><span class="key-face" aria-hidden="true">R2</span></label>
+        </div>
+      </section>
+      <section class="panel row" aria-labelledby="speed-label">
+        <h2 id="speed-label" data-text="speed">连发速度</h2>
+        <span class="speed" id="fixed-speed"><span class="fixed" data-text="fixed">固定</span><strong>20</strong> <span data-text="unit">次/秒</span></span>
+      </section>
+      <section class="panel shortcuts" aria-labelledby="shortcut-label">
+        <h2 id="shortcut-label" data-text="shortcuts">手柄快捷开关</h2>
+        <label class="row shortcut toggle"><span><kbd>L1</kbd> + <kbd>R1</kbd> + <span data-text="dpad">十字键 ↓</span></span><input type="checkbox" role="switch" value="1" data-label="downShortcut" aria-label="L1 + R1 + 十字键 ↓"><span class="switch" aria-hidden="true"></span></label>
+        <label class="row shortcut toggle"><span><span data-text="hold">长按</span> <kbd>L3</kbd> + <kbd>R3</kbd> <span data-text="duration">两秒</span></span><input type="checkbox" role="switch" value="2" data-label="stickShortcut" aria-label="长按 L3 + R3 两秒"><span class="switch" aria-hidden="true"></span></label>
+      </section>
+      <button class="save" id="save" type="submit"><span aria-hidden="true">✓</span><span data-text="save">保存并应用</span></button>
+    </fieldset>
+    <p id="msg" role="status"></p>
+  </form>
+</main>
+<script>
+const pageVersion = '{{TURBO_VERSION}}';
+const fixedHalfPeriod = '25000';
+const form = document.querySelector('#form');
+const controls = document.querySelector('#controls');
+const enabled = document.querySelector('#enabled');
+const save = document.querySelector('#save');
+const message = document.querySelector('#msg');
+const statusLabel = document.querySelector('#status');
+const languagePicker = document.querySelector('#language');
+const keys = [...document.querySelectorAll('.key input')];
+const shortcuts = [...document.querySelectorAll('.shortcut input')];
+
+const copy = {
+  'zh-CN': {
+    title: 'PS5 连发设置', language: '页面语言', subtitle: '手柄连发工具',
+    enable: '允许连发', buttons: '连发按键选择', clear: '全部取消',
+    speed: '连发速度', fixed: '固定', unit: '次/秒',
+    shortcuts: '手柄快捷开关', dpad: '十字键 ↓', hold: '长按', duration: '两秒',
+    downShortcut: 'L1 + R1 + 十字键 ↓', stickShortcut: '长按 L3 + R3 两秒',
+    cross: '叉键连发', circle: '圆圈键连发', square: '方块键连发', triangle: '三角键连发',
+    l1: 'L1 连发', r1: 'R1 连发', l2: 'L2 连发', r2: 'R2 连发',
+    save: '保存并应用', connecting: '正在连接…', online: '插件运行中',
+    reconnecting: '连接断开，正在重连…', updating: '正在更新页面…',
+    unsaved: '有未保存的更改', saving: '正在保存…', saved: '已保存',
+    disabled: '连发已关闭', paused: '连发已暂停',
+    saveInvalid: '设置无效，请刷新页面重试',
+    saveStorage: '保存失败，请查看主机存储和日志',
+    saveTimeout: '未能保存：主机响应超时，请重试',
+    saveFailed: '未能保存，请检查连接后重试'
+  },
+  en: {
+    title: 'PS5 Turbo Settings', language: 'Page language', subtitle: 'Controller turbo settings',
+    enable: 'Enable Turbo', buttons: 'Turbo buttons', clear: 'Clear all',
+    speed: 'Turbo speed', fixed: 'Fixed', unit: 'presses/sec',
+    shortcuts: 'Controller shortcuts', dpad: 'D-pad ↓', hold: 'Hold', duration: 'for 2 seconds',
+    downShortcut: 'L1 + R1 + D-pad down', stickShortcut: 'Hold L3 + R3 for 2 seconds',
+    cross: 'Cross turbo', circle: 'Circle turbo', square: 'Square turbo', triangle: 'Triangle turbo',
+    l1: 'L1 turbo', r1: 'R1 turbo', l2: 'L2 turbo', r2: 'R2 turbo',
+    save: 'Save and apply', connecting: 'Connecting…', online: 'Plugin running',
+    reconnecting: 'Reconnecting…', updating: 'Updating page…',
+    unsaved: 'Unsaved changes', saving: 'Saving…', saved: 'Saved',
+    disabled: 'Turbo off', paused: 'Turbo paused',
+    saveInvalid: 'Invalid settings. Refresh the page and try again.',
+    saveStorage: 'Save failed. Check console storage and logs.',
+    saveTimeout: 'The console took too long to respond. Try again.',
+    saveFailed: 'Could not save. Check the connection and try again.'
+  },
+  ja: {
+    title: 'PS5 連射設定', language: '表示言語', subtitle: 'コントローラー連射設定',
+    enable: '連射を有効にする', buttons: '連射するボタン', clear: 'すべて解除',
+    speed: '連射速度', fixed: '固定', unit: '回/秒',
+    shortcuts: 'コントローラーのショートカット', dpad: '十字キー ↓', hold: '', duration: 'を2秒長押し',
+    downShortcut: 'L1 + R1 + 十字キー下', stickShortcut: 'L3 + R3 を2秒長押し',
+    cross: '×ボタンの連射', circle: '○ボタンの連射', square: '□ボタンの連射', triangle: '△ボタンの連射',
+    l1: 'L1の連射', r1: 'R1の連射', l2: 'L2の連射', r2: 'R2の連射',
+    save: '保存して適用', connecting: '接続中…', online: 'プラグイン動作中',
+    reconnecting: '再接続中…', updating: 'ページを更新中…',
+    unsaved: '未保存の変更があります', saving: '保存中…', saved: '保存しました',
+    disabled: '連射をオフにしました', paused: '連射を一時停止しました',
+    saveInvalid: '設定が無効です。ページを更新して、もう一度お試しください。',
+    saveStorage: '保存できませんでした。本体のストレージとログを確認してください。',
+    saveTimeout: '本体からの応答がありません。もう一度お試しください。',
+    saveFailed: '保存できませんでした。接続を確認して、もう一度お試しください。'
+  }
+};
+const languageKey = 'ps5-turbo-language';
+let language = 'zh-CN';
+let statusKey = 'connecting';
+let feedbackKey = '';
+
+let saved = null;
+let token = '';
+let connected = false;
+let polling = false;
+let saving = false;
+let reloading = false;
+
+function applyLanguage(selected) {
+  language = Object.keys(copy).includes(selected) ? selected : 'zh-CN';
+  const text = copy[language];
+  document.documentElement.lang = language;
+  document.title = text.title + ' · v' + pageVersion;
+  languagePicker.value = language;
+  document.querySelectorAll('[data-text]').forEach(node => { node.textContent = text[node.dataset.text]; });
+  document.querySelectorAll('[data-label]').forEach(node => node.setAttribute('aria-label', text[node.dataset.label]));
+  statusLabel.textContent = text[statusKey];
+  message.textContent = feedbackKey ? text[feedbackKey] : '';
+}
+
+languagePicker.onchange = () => {
+  applyLanguage(languagePicker.value);
+  try { localStorage.setItem(languageKey, language); } catch {}
+};
+
+async function request(path, options = {}) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 4000);
+  try {
+    const response = await fetch(path, { ...options, signal: controller.signal });
+    if (!response.ok) {
+      if (response.status === 400) throw Error('saveInvalid');
+      if (response.status === 500) throw Error('saveStorage');
+      throw Error('saveFailed');
+    }
+    return await response.json();
+  } catch (error) {
+    if (controller.signal.aborted) throw Error('saveTimeout');
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function status(key, appearance = '') {
+  statusKey = key;
+  const text = copy[language][key];
+  if (statusLabel.textContent === text) return;
+  statusLabel.textContent = text;
+  statusLabel.className = ('status ' + appearance).trim();
+}
+
+function feedback(key, appearance = '') {
+  feedbackKey = key;
+  const text = key ? copy[language][key] : '';
+  if (message.textContent === text && message.className === appearance) return;
+  message.className = appearance;
+  message.textContent = text;
+}
+
+function checkedMask(inputs) {
+  return inputs.reduce((mask, input) => mask | (input.checked ? Number(input.value) : 0), 0);
+}
+
+function selection() {
+  return { enabled: Number(enabled.checked), mask: checkedMask(keys), shortcuts: checkedMask(shortcuts) };
+}
+
+function hasChanges(next = selection()) {
+  return saved !== null && (next.enabled !== saved.enabled || next.mask !== saved.mask || next.shortcuts !== saved.shortcuts);
+}
+
+function updateSaveButton() {
+  save.disabled = !connected || saving || !hasChanges();
+}
+
+function onEdit() {
+  updateSaveButton();
+  if (!saving) feedback(hasChanges() ? 'unsaved' : '');
+}
+
+async function poll() {
+  if (polling || saving || reloading) return;
+  polling = true;
+  try {
+    const state = await request('/api/state', { cache: 'no-store' });
+    if (state.version !== pageVersion || (saved && state.token !== token)) {
+      reloading = true;
+      connected = false;
+      controls.disabled = true;
+      status('updating');
+      location.reload();
+      return;
+    }
+    if (!saved) {
+      token = state.token;
+      enabled.checked = !!state.enabled;
+      keys.forEach(key => { key.checked = !!(state.mask & Number(key.value)); });
+      shortcuts.forEach(key => { key.checked = !!(state.shortcuts & Number(key.value)); });
+      saved = selection();
+      controls.disabled = false;
+    }
+    connected = true;
+    status('online', 'online');
+  } catch {
+    connected = false;
+    status('reconnecting', 'offline');
+  } finally {
+    polling = false;
+    updateSaveButton();
+  }
+}
+
+document.querySelector('#clear').onclick = () => {
+  keys.forEach(key => { key.checked = false; });
+  onEdit();
+};
+form.onchange = onEdit;
+form.onsubmit = async event => {
+  event.preventDefault();
+  const next = selection();
+  if (!connected || saving || !hasChanges(next)) return;
+  saving = true;
+  updateSaveButton();
+  feedback('saving');
+  try {
+    const body = new URLSearchParams({ ...next, half_us: fixedHalfPeriod, token });
+    await request('/api/settings', { method: 'POST', body });
+    saved = next;
+    if (hasChanges()) feedback('unsaved');
+    else if (!next.mask) feedback('disabled');
+    else if (!next.enabled) feedback('paused');
+    else feedback('saved');
+  } catch (error) {
+    const key = ['saveInvalid', 'saveStorage', 'saveTimeout'].includes(error.message) ? error.message : 'saveFailed';
+    feedback(key, 'error');
+  } finally {
+    saving = false;
+    updateSaveButton();
+  }
+};
+
+let preferredLanguage;
+try { preferredLanguage = localStorage.getItem(languageKey); } catch {}
+applyLanguage(preferredLanguage);
+poll();
+setInterval(poll, 2500);
+</script>
+</body>
+</html>

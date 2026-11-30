@@ -1,4 +1,4 @@
-# PS5 Turbo 0.4.2 — Experimental PS5 / PS4 / Emulator Compatibility Expansion
+# PS5 Turbo 0.4.8 — Experimental PS5 / PS4 / Emulator Compatibility Expansion
 
 [简体中文](README.md) | **English**
 
@@ -7,6 +7,34 @@ The D-pad, L3/R3, PS, Options and touchpad retain normal input. L3+R3 also retai
 
 The user confirmed that v0.1 turbo for ×, stopping on release and shortcut toggling worked on PS5 firmware 13.60 with WebKit 0.6.1 / y2jb and kstuff lite.
 The user subsequently reported that 0.2.6 worked normally, but this applies only to the games tested by the user. **The PS4 and emulator compatibility expansion introduced in 0.3.0 has not yet been tested on a console.** Desktop testing and compilation do not establish compatibility with every game.
+
+## 0.4.8 — Apply Pulse Tuning
+
+The apply cue uses the [Half-Life PS5 DualSense pulse settings](https://github.com/mpereiraesaa/ps5-xash3d-halflife/blob/ff6530cdc38067b1cd210c6aa71c43f66d50a3c6/xash/platform_ps5/in_ps5.c): motor levels 180/235 for 55 ms. Physical feedback still depends on the current game’s controller mode.
+
+## 0.4.7 — Vibration on Applying Turbo
+
+Saving newly enabled turbo buttons gives one short pulse on each active controller once its game receives the settings. Disconnected, intercepted, or paused controllers stay silent, as do failed saves and saves that only remove buttons. Vibration depends on the game’s controller mode and API support. Close the active game before replacing and launching the ELF.
+
+## 0.4.6 — Settings Page Credit
+
+Moves the small `snkwz` credit above the title.
+
+## 0.4.5 — Browser Tab Icon
+
+The settings page now includes a controller favicon.
+
+## 0.4.4 — Settings Page Loading Fix
+
+Fixes truncated settings pages on PS5 by waiting briefly for the connection to become writable and resuming the response.
+
+## 0.4.3 — Three Interface Languages and Save Improvements
+
+The redesigned settings page has a language picker for Simplified Chinese, English, and Japanese. Switching languages preserves the current button selection and unsaved changes. The browser remembers the selected language.
+
+Turbo runs at a fixed rate of 20 presses per second. The page reconnects automatically and retains the current selection if saving fails or times out. The save button becomes available when settings change and prevents duplicate submissions while a save is in progress.
+
+Language switching, reload persistence, saving, and reconnection were verified at mobile viewport sizes in a desktop browser. Console testing is pending.
 
 ## 0.4.2 — Simplified Settings Page
 
@@ -83,7 +111,7 @@ Service-loop tests simulating exit races, memory checks and cross-compilation pa
 ## Upgrading and Usage
 
 1. Save your progress and close the game.
-2. Import `ps5-turbo-v0.4.2.elf` into Payload Manager, choose "Replace" for the same plugin entry and launch the new version.
+2. Import `ps5-turbo-v0.4.8.elf` into Payload Manager, choose "Replace" for the same plugin entry and launch the new version.
    The new version automatically requests the old service to exit and takes over, without requiring a manually created STOP marker. A normal upgrade does not require restarting the PS5.
    If the old version does not exit within 15 seconds, takeover is aborted and the reason is recorded in `startup.txt`. The old version is not forcibly terminated.
    Manually refresh the old web page once after upgrading for the first time. Subsequent version changes are handled by automatic refresh on the new page.
@@ -173,7 +201,7 @@ make test
 make
 ```
 
-Build outputs: `payload/ps5-turbo-v0.4.2.elf` (for distribution; retain the filename so Payload Manager can identify the version) and `payload/ps5-turbo.elf` (compatibility filename). Version information is centrally managed in `payload/version.h`. `make` verifies that code blocks copied into the game have no external relocations and that all entry points are within the copied range.
+The build produces `payload/ps5-turbo-v<version>.elf` for distribution and `payload/ps5-turbo.elf` for compatibility. Retain the distribution filename so Payload Manager can identify the version. Version information is centrally managed in `payload/version.h`. `make` verifies that code blocks copied into the game have no external relocations and that all entry points are within the copied range.
 Logic tests cover turbo phases, repeated timestamps, button release, independent multi-controller and multi-button states, toggling, heartbeat-loss protection, analog trigger values, disconnection, system interception, restoration, API errors and batch-read boundaries.
 HTTP tests cover page loading over real sockets, default disabled button selections, saving/persisting all eight buttons, clearing all selections, rejecting invalid requests and slow-connection timeouts.
 Browser tests cover selecting R1, saving, retaining the selection after refresh and clearing all selections.
